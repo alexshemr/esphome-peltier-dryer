@@ -1,0 +1,11 @@
+**/secrets*.yaml
+!**/secrets.example.yaml
+.esphome/
+__pycache__/
+.pytest_cache/
+*.bin
+*.elf
+*.log
+.env*
+.venv/
+*.gcode

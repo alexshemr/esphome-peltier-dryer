@@ -1,0 +1,261 @@
+<title>Схема умного осушителя</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+
+<style>
+/* Layout: одна колонка, как лист монтажной документации: схема → таблицы → порядок сборки */
+:root {
+  --bg: #f4f6f8; --panel: #ffffff; --fg: #17202b; --muted: #5b6878; --line: #d5dce4;
+  --accent: #1d6fd8;
+  --w12: #d93a3a; --wgnd: #2b333d; --w5: #e08a1e; --w33: #8a4fd8; --wsig: #1d6fd8; --wi2c: #16a06a; --wac: #8a6d3b; --wtank: #0e9bb0;
+  --box: #eef2f6; --box-esp: #e6effb; --warn-bg: #fff4e0; --warn-fg: #7a4a00;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141a; --panel: #161d26; --fg: #e3e9f0; --muted: #94a1b2; --line: #2a3542;
+  --accent: #5ea2ff;
+  --w12: #ff6b6b; --wgnd: #c3ccd6; --w5: #ffab4a; --w33: #b48cff; --wsig: #5ea2ff; --wi2c: #3ed69a; --wac: #c9a46a; --wtank: #3fd0e4;
+  --box: #1c2530; --box-esp: #1a2a40; --warn-bg: #3a2a10; --warn-fg: #ffd28a;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f141a; --panel: #161d26; --fg: #e3e9f0; --muted: #94a1b2; --line: #2a3542;
+  --accent: #5ea2ff;
+  --w12: #ff6b6b; --wgnd: #c3ccd6; --w5: #ffab4a; --w33: #b48cff; --wsig: #5ea2ff; --wi2c: #3ed69a; --wac: #c9a46a; --wtank: #3fd0e4;
+  --box: #1c2530; --box-esp: #1a2a40; --warn-bg: #3a2a10; --warn-fg: #ffd28a;
+  color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px; }
+main { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: 1.7rem; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 12px; text-wrap: balance; }
+.lead { color: var(--muted); margin: 6px 0 0; max-width: 70ch; }
+section { min-width: 0; }
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+svg { display: block; min-width: 900px; width: 100%; height: auto; }
+svg text { font-family: var(--f-mono); font-size: 13px; fill: var(--fg); }
+svg .t-title { font-family: var(--f-body); font-weight: 600; font-size: 15px; }
+svg .t-sub { fill: var(--muted); font-size: 12px; }
+svg .box { fill: var(--box); stroke: var(--line); stroke-width: 1.5; }
+svg .esp { fill: var(--box-esp); stroke: var(--accent); stroke-width: 1.5; }
+svg .w { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.w12 { stroke: var(--w12); } .wgnd { stroke: var(--wgnd); } .w5 { stroke: var(--w5); }
+.w33 { stroke: var(--w33); } .wsig { stroke: var(--wsig); } .wi2c { stroke: var(--wi2c); } .wac { stroke: var(--wac); } .wtank { stroke: var(--wtank); }
+svg .dot { stroke: none; }
+.d12 { fill: var(--w12); } .dgnd { fill: var(--wgnd); }
+svg .pin { fill: var(--panel); stroke: var(--muted); stroke-width: 1.2; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 22px; height: 4px; border-radius: 2px; display: inline-block; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.tbl { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+td code, p code, li code { font-family: var(--f-mono); font-size: 13px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+ol, ul { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; max-width: 75ch; }
+.warn { background: var(--warn-bg); color: var(--warn-fg); border-radius: 10px; padding: 14px 16px; }
+.warn ul { gap: 4px; }
+</style>
+
+<main>
+  <header>
+    <h1>Умный осушитель: схема подключения</h1>
+    <p class="lead">Waveshare ESP32-C6-Touch-LCD-1.47, датчик HTU21D, два модуля XY-MOS (№1 — Пельтье, №2 — вентилятор вместе с UV-лампой), понижайка MP1584 и родной блок питания 12 В. Номера вида H1-22 — контакты гребёнки 2×11 на плате, по официальной схеме Waveshare.</p>
+  </header>
+
+  <section>
+    <h2>Монтажная схема</h2>
+    <div class="sheet">
+      <svg viewBox="0 95 1040 635" role="img" aria-label="Схема подключения осушителя">
+        <!-- ===== Сеть и БП ===== -->
+        <path class="w wac" d="M0 380 H20 M0 410 H20"/>
+        <text x="2" y="372" class="t-sub">L</text><text x="2" y="428" class="t-sub">N</text>
+        <rect class="box" x="20" y="340" width="150" height="110" rx="8"/>
+        <text x="95" y="372" text-anchor="middle" class="t-title">БП 12 В</text>
+        <text x="95" y="392" text-anchor="middle" class="t-sub">родной, ~230 В</text>
+        <text x="160" y="366" text-anchor="end">+12V</text>
+        <text x="160" y="432" text-anchor="end">GND</text>
+
+        <!-- предохранитель на +12 В -->
+        <path class="w w12" d="M170 360 H200 V392"/>
+        <rect x="192" y="392" width="16" height="30" rx="3" fill="var(--panel)" stroke="var(--w12)" stroke-width="2"/>
+        <text x="20" y="478" class="t-sub">F — предохранитель</text>
+        <path class="w w12" d="M200 422 V470 H1020"/>
+        <path class="w wgnd" d="M170 426 H186 V490 H1020"/>
+        <text x="1020" y="462" text-anchor="end" class="t-sub">шина +12 В</text>
+        <text x="1020" y="508" text-anchor="end" class="t-sub">шина GND</text>
+
+        <!-- ===== MP1584 ===== -->
+        <rect class="box" x="250" y="190" width="150" height="90" rx="8"/>
+        <text x="325" y="180" text-anchor="middle" class="t-title">MP1584</text>
+        <text x="325" y="240" text-anchor="middle" class="t-sub">выставить 5,0 В</text>
+        <text x="258" y="221">IN+</text><text x="258" y="266">IN−</text>
+        <text x="392" y="221" text-anchor="end">OUT+</text><text x="392" y="266" text-anchor="end">OUT−</text>
+        <path class="w w12" d="M250 216 H226 V470"/>
+        <circle class="dot d12" cx="226" cy="470" r="4.5"/>
+        <path class="w wgnd" d="M250 261 H238 V490"/>
+        <circle class="dot dgnd" cx="238" cy="490" r="4.5"/>
+
+        <path class="w w5" d="M400 216 H480"/>
+        <text x="440" y="206" text-anchor="middle" class="t-sub">+5 В</text>
+        <path class="w wgnd" d="M400 261 H480"/>
+
+        <!-- ===== ESP32-C6 ===== -->
+        <rect class="esp" x="480" y="140" width="240" height="280" rx="10"/>
+        <text x="600" y="128" text-anchor="middle" class="t-title">Waveshare ESP32-C6-Touch-LCD-1.47</text>
+        <rect x="540" y="290" width="120" height="66" rx="4" fill="var(--panel)" stroke="var(--line)"/>
+        <text x="600" y="320" text-anchor="middle" class="t-sub">экран 320×172</text>
+        <text x="600" y="338" text-anchor="middle" class="t-sub">сенсорный</text>
+        <!-- левые пины -->
+        <rect class="pin" x="476" y="210" width="8" height="12"/><text x="492" y="221">VBUS  H1-1</text>
+        <rect class="pin" x="476" y="255" width="8" height="12"/><text x="492" y="266">GND   H1-3</text>
+        <!-- правые пины -->
+        <rect class="pin" x="716" y="186" width="8" height="12"/><text x="708" y="197" text-anchor="end">H1-8  3V3</text>
+        <rect class="pin" x="716" y="211" width="8" height="12"/><text x="708" y="222" text-anchor="end">H1-4  GND</text>
+        <rect class="pin" x="716" y="236" width="8" height="12"/><text x="708" y="247" text-anchor="end">H1-10 GPIO19 SCL</text>
+        <rect class="pin" x="716" y="261" width="8" height="12"/><text x="708" y="272" text-anchor="end">H1-12 GPIO18 SDA</text>
+        <!-- нижние пины -->
+        <rect class="pin" x="504" y="416" width="12" height="8"/>
+        <rect class="pin" x="594" y="416" width="12" height="8"/>
+        <rect class="pin" x="684" y="416" width="12" height="8"/>
+        <text x="690" y="404" text-anchor="middle" font-size="11">IO4</text>
+        <text x="690" y="390" text-anchor="middle" class="t-sub" font-size="11">H1-17</text>
+        <text x="510" y="404" text-anchor="middle" font-size="11">IO7</text>
+        <text x="600" y="404" text-anchor="middle" font-size="11">GPIO17</text>
+        <text x="510" y="390" text-anchor="middle" class="t-sub" font-size="11">H1-22</text>
+        <text x="600" y="390" text-anchor="middle" class="t-sub" font-size="11">H1-7</text>
+
+        <!-- ===== HTU21D ===== -->
+        <rect class="box" x="820" y="160" width="150" height="130" rx="8"/>
+        <text x="895" y="150" text-anchor="middle" class="t-title">HTU21D</text>
+        <text x="830" y="197">VIN</text><text x="830" y="222">GND</text>
+        <text x="830" y="247">SCL</text><text x="830" y="272">SDA</text>
+        <text x="960" y="284" text-anchor="end" class="t-sub">адрес 0x40</text>
+        <path class="w w33" d="M724 192 H820"/>
+        <path class="w wgnd" d="M724 217 H820"/>
+        <path class="w wi2c" d="M724 242 H820"/>
+        <path class="w wi2c" d="M724 267 H820"/>
+
+        <!-- ===== датчик переполнения бака ===== -->
+        <path class="w wtank" d="M690 424 V436 H800 V372 H840"/>
+        <rect class="box" x="840" y="330" width="160" height="84" rx="8"/>
+        <text x="920" y="320" text-anchor="middle" class="t-title">Датчик бака</text>
+        <!-- символ контакта -->
+        <circle cx="866" cy="372" r="3" fill="var(--fg)"/>
+        <circle cx="906" cy="372" r="3" fill="var(--fg)"/>
+        <path d="M866 372 L902 358" stroke="var(--fg)" stroke-width="2"/>
+        <text x="886" y="400" text-anchor="middle" class="t-sub">замкнут = полон</text>
+        <path class="w wtank" d="M840 372 H863"/>
+        <path class="w wgnd" d="M909 372 H980 V490"/>
+        <circle class="dot dgnd" cx="980" cy="490" r="4.5"/>
+
+        <!-- ===== сигналы на XY-MOS ===== -->
+        <path class="w wsig" d="M510 424 V440 H480 V560"/>
+        <path class="w wsig" d="M600 424 V450 H680 V560"/>
+
+        <!-- ===== модули XY-MOS ===== -->
+        <g>
+          <rect class="box" x="440" y="560" width="180" height="70" rx="8"/>
+          <text x="530" y="603" text-anchor="middle" class="t-title">XY-MOS №1</text>
+          <text x="464" y="578" class="t-sub" font-size="11">TRIG</text>
+          <text x="546" y="578" class="t-sub" font-size="11">V+</text>
+          <text x="582" y="578" class="t-sub" font-size="11">V−</text>
+          <text x="487" y="624" class="t-sub" font-size="11">OUT+</text>
+          <text x="547" y="624" class="t-sub" font-size="11">OUT−</text>
+          <path class="w w12" d="M550 560 V470"/><circle class="dot d12" cx="550" cy="470" r="4.5"/>
+          <path class="w wgnd" d="M590 560 V490"/><circle class="dot dgnd" cx="590" cy="490" r="4.5"/>
+          <path class="w w12" d="M500 630 V670"/><path class="w wgnd" d="M560 630 V670"/>
+          <rect class="box" x="470" y="670" width="120" height="44" rx="6"/>
+          <text x="530" y="697" text-anchor="middle" class="t-title">Пельтье</text>
+        </g>
+        <g>
+          <rect class="box" x="640" y="560" width="180" height="70" rx="8"/>
+          <text x="730" y="603" text-anchor="middle" class="t-title">XY-MOS №2</text>
+          <text x="664" y="578" class="t-sub" font-size="11">TRIG</text>
+          <text x="746" y="578" class="t-sub" font-size="11">V+</text>
+          <text x="782" y="578" class="t-sub" font-size="11">V−</text>
+          <text x="687" y="624" class="t-sub" font-size="11">OUT+</text>
+          <text x="747" y="624" class="t-sub" font-size="11">OUT−</text>
+          <path class="w w12" d="M750 560 V470"/><circle class="dot d12" cx="750" cy="470" r="4.5"/>
+          <path class="w wgnd" d="M790 560 V490"/><circle class="dot dgnd" cx="790" cy="490" r="4.5"/>
+          <path class="w w12" d="M700 630 V670"/><path class="w wgnd" d="M760 630 V670"/>
+          <rect class="box" x="670" y="670" width="120" height="44" rx="6"/>
+          <text x="730" y="697" text-anchor="middle" class="t-title">Вентилятор</text>
+        </g>
+        <!-- UV-лампа параллельно -->
+        <path class="w w12" d="M700 650 H900 V670"/>
+        <path class="w wgnd" d="M760 660 H960 V670"/>
+        <circle class="dot d12" cx="700" cy="650" r="4"/>
+        <circle class="dot dgnd" cx="760" cy="660" r="4"/>
+        <rect class="box" x="870" y="670" width="120" height="44" rx="6"/>
+        <text x="930" y="697" text-anchor="middle" class="t-title">UV-лампа 12 В</text>
+        <text x="880" y="640" class="t-sub">параллельно</text>
+
+        <!-- подтяжки 10к -->
+        <text x="20" y="590" class="t-sub">на каждом TRIG — 10 кОм на GND</text>
+        <text x="20" y="608" class="t-sub">(если на модуле нет своей подтяжки)</text>
+      </svg>
+      <div class="legend">
+        <span><i style="background:var(--w12)"></i>+12 В</span>
+        <span><i style="background:var(--wgnd)"></i>GND (общий)</span>
+        <span><i style="background:var(--w5)"></i>+5 В</span>
+        <span><i style="background:var(--w33)"></i>+3,3 В</span>
+        <span><i style="background:var(--wi2c)"></i>I²C</span>
+        <span><i style="background:var(--wsig)"></i>управление MOSFET</span>
+        <span><i style="background:var(--wtank)"></i>датчик бака</span>
+        <span><i style="background:var(--wac)"></i>сеть ~230 В</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Распиновка</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Контакт платы</th><th>GPIO</th><th>Куда</th><th>Примечание</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">H1-1 VBUS</td><td class="mono">—</td><td><span class="sw" style="background:var(--w5)"></span>MP1584 OUT+</td><td>Не включай БП, пока плата подключена к компьютеру по USB. Отсоедини питание VBUS от преобразователя перед подключением USB</td></tr>
+          <tr><td class="mono">H1-3 GND</td><td class="mono">—</td><td><span class="sw" style="background:var(--wgnd)"></span>MP1584 OUT−, общий GND</td><td>Земля у всего одна: БП, MP1584, ESP, модули, датчик</td></tr>
+          <tr><td class="mono">H1-22 IO7</td><td class="mono">GPIO7</td><td><span class="sw" style="background:var(--wsig)"></span>XY-MOS №1 TRIG → Пельтье</td><td>Проверь уровень на старте без нагрузки</td></tr>
+          <tr><td class="mono">H1-7 RXD</td><td class="mono">GPIO17</td><td><span class="sw" style="background:var(--wsig)"></span>XY-MOS №2 TRIG → вентилятор + UV-лампа</td><td>UART0 RX, логи переведены на USB. Подтяжка 10 кОм на GND обязательна: при старте пин висит в воздухе</td></tr>
+          <tr><td class="mono">H1-8 3V3</td><td class="mono">—</td><td><span class="sw" style="background:var(--w33)"></span>HTU21D VIN</td><td>Датчик питать только от 3,3 В</td></tr>
+          <tr><td class="mono">H1-10 SCL</td><td class="mono">GPIO19</td><td><span class="sw" style="background:var(--wi2c)"></span>HTU21D SCL</td><td rowspan="2">Общая шина с тачем (0x63) и IMU (0x6B). Подтяжки 10 кОм уже есть на плате</td></tr>
+          <tr><td class="mono">H1-12 SDA</td><td class="mono">GPIO18</td><td><span class="sw" style="background:var(--wi2c)"></span>HTU21D SDA</td></tr>
+          <tr><td class="mono">H1-17 IO4</td><td class="mono">GPIO4</td><td><span class="sw" style="background:var(--wtank)"></span>датчик переполнения, второй провод на GND</td><td>На плате уже есть подтяжка 10 кОм к 3,3 В, резисторы не нужны. Замкнулся — Пельтье выключается после фильтра 1 с, на экране красная тревога</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div>
+      <h2>Порядок сборки</h2>
+      <ol>
+        <li>Подключи MP1584 к 12 В, <strong>ничего к нему не присоединяя</strong>, и выкрути выход на 5,0 В по мультиметру.</li>
+        <li>Обесточь. Выход MP1584 на H1-1 (VBUS) и H1-3 (GND).</li>
+        <li>HTU21D: четыре провода на H1-8/4/10/12. Поставь датчик на входе воздуха, подальше от радиатора Пельтье и от самого БП.</li>
+        <li>XY-MOS: V+/V− на шины 12 В и GND, TRIG — на GPIO по таблице, минус TRIG — на общий GND.</li>
+        <li>Пельтье на OUT модуля №1. Вентилятор и UV-лампу параллельно на OUT модуля №2. Соблюдай полярность вентилятора.</li>
+        <li>Датчик бака: один провод на H1-17, второй на любой GND. Отключи его от старой платы осушителя: на нём не должно быть никакого напряжения.</li>
+        <li>Первая прошивка — по USB, все следующие — по Wi-Fi.</li>
+      </ol>
+    </div>
+    <div class="warn">
+      <h2>Важно</h2>
+      <ul>
+        <li>Блокировка программная. Обратной связи о вращении нет. Не запускай без радиатора и проверенного обдува.</li>
+        <li>XY-MOS коммутирует минус нагрузки. Не соединяй OUT− с общим GND напрямую, иначе нагрузка будет работать всегда.</li>
+        <li>Проверь совместимость TRIG с 3,3 В и допустимый длительный ток. Контролируй температуру бесконтактно. Нужна независимая термозащита.</li>
+        <li>Если у вентилятора на модуле нет обратного диода, подбери по току и напряжению защитный диод и установи его параллельно: катод к +.</li>
+        <li>UV-лампа должна быть на 12 В. Если она сетевая (~230 В), XY-MOS не подойдёт.</li>
+        <li>Используй закрытый изолированный источник 12 В. Не работай с сетевой частью. UV оставь отключённым без штатной защиты.</li>
+      </ul>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,8 @@
+{
+  "type": "custom:dom-card",
+  "entity": "humidifier.osushitel",
+  "name": "Осушитель",
+  "icon": "mdi:air-humidifier-off",
+  "step": 1,
+  "grid_options": {"columns": 12, "rows": 3}
+}
